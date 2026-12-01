@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praktik Baik Studio — Naskah &amp; Video STAR Standar NS BPB / PMM</title>
+  <meta name="description" content="Ubah pengalaman mengajar menjadi Naskah & Video Praktik Baik konsep STAR yang lolos 20 rambu-rambu PMM. Gratis, modular, dan siap pakai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-2: #fbfbfd;
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.10);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.08);
+      --amber: #d97706;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
+      --shadow-hero: 0 24px 64px rgba(0, 0, 0, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* GLASS NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: linear-gradient(135deg, #0071e3, #38bdf8);
+      color: #fff; font-size: 0.72rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 0.86rem; color: var(--ink-secondary); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* PILL BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 980px; font-weight: 600; cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      border: none; text-align: center;
+    }
+    .btn-sm { padding: 8px 16px; font-size: 0.82rem; }
+    .btn-lg { padding: 14px 28px; font-size: 1rem; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 113, 227, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface); color: var(--ink);
+    }
+    .btn-secondary:hover { background: #e8e8ed; }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 72px;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 113, 227, 0.06), transparent 70%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 980px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.8rem; font-weight: 600; color: var(--ink-secondary);
+      margin-bottom: 20px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    h1 {
+      font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.08;
+      max-width: 820px; margin: 0 auto 18px;
+    }
+    .hero-sub {
+      font-size: clamp(1.02rem, 2vw, 1.25rem);
+      color: var(--ink-secondary); max-width: 650px; margin: 0 auto 30px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero-meta {
+      font-size: 0.82rem; color: var(--ink-secondary); margin-bottom: 44px;
+    }
+
+    /* HERO SHOWCASE */
+    .showcase-wrap {
+      max-width: 880px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 28px; padding: 18px;
+      box-shadow: var(--shadow-hero);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;
+      text-align: left;
+    }
+    .showcase-img {
+      border-radius: 18px; overflow: hidden; background: #fff;
+      border: 1px solid var(--line);
+    }
+    .showcase-img img { width: 100%; height: auto; display: block; }
+    .showcase-copy { padding: 8px 12px 8px 4px; }
+    .showcase-copy h2 { font-size: 1.45rem; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .showcase-copy p { font-size: 0.94rem; color: var(--ink-secondary); margin-bottom: 18px; }
+    .check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; font-weight: 500;
+    }
+    .check-icon {
+      flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; margin-top: 2px;
+    }
+
+    /* METRICS STRIP */
+    .metrics {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: var(--surface-2); padding: 34px 0;
+    }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;
+    }
+    .metric-val { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .metric-lbl { font-size: 0.84rem; color: var(--ink-secondary); margin-top: 2px; }
+
+    /* SECTION HEADERS */
+    section { padding: 76px 0; }
+    .sec-surface { background: var(--surface); }
+    .sec-head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+    .sec-kicker {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--ink-secondary); font-size: 1.02rem; }
+
+    /* BENTO GRID */
+    .bento {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+    }
+    .bento-card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
+    .span-4 { grid-column: span 4; }
+    .bento-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 4px 10px; border-radius: 980px; margin-bottom: 14px; width: fit-content;
+    }
+    .bento-card h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .bento-card p { font-size: 0.93rem; color: var(--ink-secondary); }
+
+    /* BEFORE AFTER PROOF */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .compare-box {
+      border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .compare-box.bad { border-color: rgba(220, 38, 38, 0.22); background: var(--red-soft); }
+    .compare-box.good { border-color: rgba(22, 163, 74, 0.25); background: var(--green-soft); }
+    .compare-pill {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 980px; margin-bottom: 12px;
+    }
+    .bad .compare-pill { background: #fff; color: var(--red); }
+    .good .compare-pill { background: #fff; color: var(--green); }
+    .compare-box p { font-size: 0.96rem; color: var(--ink); font-weight: 500; }
+    .compare-note { font-size: 0.84rem; color: var(--ink-secondary); margin-top: 10px; }
+
+    /* ROLE TABS & PROMPT */
+    .tabs {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .tab-btn {
+      padding: 9px 18px; border-radius: 980px; font-size: 0.88rem; font-weight: 600;
+      background: #fff; color: var(--ink-secondary); border: 1px solid var(--line);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .prompt-panel {
+      max-width: 780px; margin: 0 auto; background: #fff;
+      border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 26px; box-shadow: var(--shadow-card);
+    }
+    .prompt-code {
+      font-family: "JetBrains Mono", monospace; font-size: 0.86rem;
+      background: var(--surface); padding: 18px; border-radius: 14px;
+      color: var(--ink); white-space: pre-wrap; margin-bottom: 16px;
+      border: 1px solid var(--line);
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 18px 22px;
+    }
+    summary {
+      font-weight: 700; font-size: 0.98rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::after { content: "+"; font-size: 1.2rem; color: var(--ink-secondary); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 0.92rem; color: var(--ink-secondary); }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--ink); color: #fff; text-align: center;
+      padding: 72px 22px;
+    }
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 3.8vw, 2.75rem); letter-spacing: -0.03em;
+      max-width: 660px; margin: 0 auto 14px;
+    }
+    .final-cta p { color: #a1a1aa; max-width: 540px; margin: 0 auto 28px; }
+
+    footer {
+      background: var(--surface); padding: 26px 22px; text-align: center;
+      font-size: 0.82rem; color: var(--ink-secondary); border-top: 1px solid var(--line);
+    }
+
+    /* MOBILE STICKY CTA */
+    .mobile-dock { display: none; }
+
+    @media (max-width: 860px) {
+      .showcase-wrap, .compare-grid { grid-template-columns: 1fr; }
+      .span-3, .span-2, .span-4 { grid-column: span 6; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 42px 0 52px; }
+      section { padding: 54px 0; }
+      .showcase-wrap { padding: 12px; border-radius: 22px; }
+      .bento-card { padding: 22px; }
+      body { padding-bottom: 76px; }
+      .mobile-dock {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--line);
+      }
+      .mobile-dock-info strong { display: block; font-size: 0.86rem; }
+      .mobile-dock-info span { font-size: 0.75rem; color: var(--ink-secondary); }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">PB</span>
+        <span>Praktik Baik Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#perbandingan">Before &amp; After</a>
+        <a href="#prompt">Coba Prompt</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a href="https://lynk.id/09.arsitek/pkvrz8x5kvv4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dapatkan (Rp 29K)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Standar Resmi NS BPB Kurikulum Merdeka &amp; Bukti Karya PMM</span>
+      </div>
+      <h1>Dari Pengalaman Kelas Jadi Naskah Praktik Baik Siap Unggah.</h1>
+      <p class="hero-sub">
+        Skill AI berbasis kerangka <strong>STAR</strong> untuk Guru, Guru SMK, dan Kepala Sekolah. Lengkap dengan Pengait &le;150 karakter, aturan EYD, audit Disiplin Positif, dan validator otomatis 20 rambu PMM.
+      </p>
+      <div class="hero-actions">
+        <a href="https://lynk.id/09.arsitek/pkvrz8x5kvv4" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          Dapatkan di Lynk.id &mdash; Rp 29.000
+        </a>
+        <a href="#panduan-visual" class="btn btn-secondary btn-lg">Lihat Cara Pakai</a>
+      </div>
+      <div class="hero-meta">Promo Rilis (dari <s>Rp 99.000</s>) &bull; 16 KB &bull; Kompatibel Antigravity, Claude Code, Gemini CLI &amp; Cursor</div>
+
+      <div class="showcase-wrap" id="panduan-visual">
+        <div class="showcase-img">
+          <img src="assets/cara_menggunakan_praktik_baik_studio.jpg" alt="Panduan 4 Langkah Praktik Baik Studio" />
+        </div>
+        <div class="showcase-copy">
+          <h2>4 Langkah dari Catatan Mentah ke Bukti Karya</h2>
+          <p>Tidak perlu bingung menyusun kalimat pembuka atau takut melanggar rambu kurasi PMM. Skill ini memandu dari draf pertama sampai siap unggah.</p>
+          <ul class="check-list">
+            <li><span class="check-icon">&#10003;</span><span>Judul Reflektif / Praktikal / Memantik sesuai EYD</span></li>
+            <li><span class="check-icon">&#10003;</span><span>Paragraf Pengait otomatis terukur &le; 150 karakter</span></li>
+            <li><span class="check-icon">&#10003;</span><span>Minimal 3 langkah Aksi aktif &amp; mudah ditiru</span></li>
+            <li><span class="check-icon">&#10003;</span><span>Bebas iming-iming, hukuman, dan pelabelan murid</span></li>
+          </ul>
+          <a href="assets/cara_menggunakan_praktik_baik_studio.jpg" download class="btn btn-secondary btn-sm">Simpan Gambar Panduan (.jpg)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="metrics">
+    <div class="container metrics-grid">
+      <div>
+        <div class="metric-val">20 Butir</div>
+        <div class="metric-lbl">Audit Kelengkapan &amp; Substansi</div>
+      </div>
+      <div>
+        <div class="metric-val">&le; 150</div>
+        <div class="metric-lbl">Batas Karakter Pengait PMM</div>
+      </div>
+      <div>
+        <div class="metric-val">33 Topik</div>
+        <div class="metric-lbl">&amp; 8 Kategori Bukti Karya</div>
+      </div>
+      <div>
+        <div class="metric-val">100%</div>
+        <div class="metric-lbl">Gratis &amp; Siap Ekstrak</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="perbandingan">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Lolos Kurasi Substantif</div>
+        <h2>Otomatis Mengubah Narasi Berisiko Jadi Disiplin Positif</h2>
+        <p>Banyak naskah gugur bukan karena praktiknya buruk, melainkan karena masih memakai reward eksternal, hukuman, atau pelabelan negatif.</p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-box bad">
+          <span class="compare-pill">Draf Awal (Berisiko Ditolak)</span>
+          <p>&ldquo;Kelas XI TKP terkenal malas saat teori. Jadi siswa yang aktif saya beri hadiah permen dan bintang, sedangkan yang ribut saya beri sanksi berdiri.&rdquo;</p>
+          <div class="compare-note">Melanggar Rambu Fase 2: mengandung pelabelan negatif, iming-iming reward, dan hukuman.</div>
+        </div>
+        <div class="compare-box good">
+          <span class="compare-pill">Output Praktik Baik Studio</span>
+          <p>&ldquo;Murid di kelas XI TKP tampak kurang fokus saat sesi teori. Saya mengajak mereka menyepakati keyakinan kelas dan merefleksikan proyek nyata sehingga tumbuh motivasi internal.&rdquo;</p>
+          <div class="compare-note">Lolos Rambu Fase 2: objektif, berfokus pada kebutuhan murid, dan menumbuhkan motivasi level 3.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keunggulan" class="sec-surface">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Arsitektur Skill</div>
+        <h2>Semua Pedoman NS BPB dalam Satu Paket Ringan</h2>
+        <p>Dibangun dari dokumen resmi Bimtek Pengajar Penguatan NS BPB dan Pedoman Ditjen GTK.</p>
+      </div>
+      <div class="bento">
+        <div class="bento-card span-3">
+          <div>
+            <span class="bento-tag">Kerangka Inti</span>
+            <h3>Struktur STAR + 5 Komponen PMM</h3>
+            <p>Judul &rarr; Paragraf Pengait (&le;150 kar) &rarr; Situasi &amp; Tantangan &rarr; Aksi (min. 3 langkah 1+1) &rarr; Refleksi, Hasil &amp; Dampak &rarr; Tips dari Saya.</p>
+          </div>
+        </div>
+        <div class="bento-card span-3">
+          <div>
+            <span class="bento-tag">QA Otomatis</span>
+            <h3>Validator Python <code>qa_praktik_baik.py</code></h3>
+            <p>Mengecek kelengkapan subjudul, menghitung karakter Pengait, memvalidasi jumlah langkah Aksi, huruf kecil kata tugas EYD, dan kata berisiko tanpa dependensi tambahan.</p>
+          </div>
+        </div>
+        <div class="bento-card span-2">
+          <div>
+            <span class="bento-tag">Multi-Peran</span>
+            <h3>Guru, SMK &amp; Kepala Sekolah</h3>
+            <p>Template adaptif untuk kelas umum, bengkel/Teaching Factory SMK, hingga kepemimpinan instruksional &amp; P5.</p>
+          </div>
+        </div>
+        <div class="bento-card span-2">
+          <div>
+            <span class="bento-tag">Bukti Karya</span>
+            <h3>8 Kategori &amp; Tagar Wajib</h3>
+            <p>Panduan ekspor PDF maupun impor Video YouTube ke PMM dengan tagar <code>#KurikulumMerdeka</code> &amp; <code>#SemangatBerbagi</code>.</p>
+          </div>
+        </div>
+        <div class="bento-card span-2">
+          <div>
+            <span class="bento-tag">Etika &amp; Privasi</span>
+            <h3>Checklist Izin Wali Murid</h3>
+            <p>Pengingat otomatis surat persetujuan wali murid bila video menampilkan wajah/identitas siswa dan bebas promosi merek.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompt">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Langsung Praktik</div>
+        <h2>Pilih Peran Anda &amp; Salin Prompt-nya</h2>
+        <p>Ekstrak <code>praktik-baik-studio.zip</code> ke <code>.agents/skills/</code> lalu tempel salah satu prompt berikut.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setRole('guru', this)">Guru Mapel</button>
+        <button class="tab-btn" onclick="setRole('smk', this)">Guru SMK / Vokasi</button>
+        <button class="tab-btn" onclick="setRole('ks', this)">Kepala Sekolah</button>
+        <button class="tab-btn" onclick="setRole('audit', this)">Audit Draf Lama</button>
+      </div>
+
+      <div class="prompt-panel">
+        <div class="prompt-code" id="promptBox">Buatkan naskah Praktik Baik konsep STAR menggunakan praktik-baik-studio. Saya guru kelas/mapel. Tantangan: murid pasif saat diskusi kelompok dan enggan bertanya. Aksi: saya memakai kartu pertanyaan anonim, tukar silang antar kelompok, dan refleksi bersama. Hasil: partisipasi meningkat dan murid lebih berani berpendapat.</div>
+        <button class="btn btn-primary btn-sm" id="copyBtn" onclick="copyCurrentPrompt()">Salin Prompt Ini</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cek-pengait">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Coba Demo Mini</div>
+        <h2>Uji Paragraf Pengait &amp; Disiplin Positif Anda</h2>
+        <p>Pastikan Paragraf Pengait &le;150 karakter dan bebas kata reward/hukuman sebelum menulis penuh.</p>
+      </div>
+      <div class="prompt-panel">
+        <textarea id="hookInput" rows="3" oninput="checkHook()" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:0.95rem;color:var(--ink);resize:vertical;outline:none;" placeholder="Tulis Paragraf Pengait Anda di sini...">Pernahkah Ibu dan Bapak Guru merasa kesulitan untuk menertibkan kelas walaupun sudah dibuat peraturan?</textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <span id="hookCount" style="font-family:'JetBrains Mono',monospace;font-size:0.86rem;font-weight:700;color:var(--green);">105 / 150 karakter (Lolos)</span>
+          <span id="hookFlag" style="font-size:0.85rem;font-weight:600;color:var(--ink-secondary);">Disiplin Positif: Aman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec-surface">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Pertanyaan Umum</div>
+        <h2>Yang Sering Ditanyakan</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Bagaimana cara memasang praktik-baik-studio.zip?</summary>
+          <p>Unduh file <code>praktik-baik-studio.zip</code> lalu ekstrak folder <code>praktik-baik-studio/</code> ke dalam direktori <code>.agents/skills/</code> di workspace Anda. Setelah itu, AI agent akan otomatis mengenali skill ini.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa dipakai untuk membuat skrip Video Praktik Baik PMM?</summary>
+          <p>Bisa. Cukup minta format output sebagai skrip Video Praktik Baik. Skill akan menyusun alur STAR beserta panduan kategori Bukti Karya, kualitas audio-visual, dan pengingat izin wali murid.</p>
+        </details>
+        <details>
+          <summary>Apa fungsi skrip qa_praktik_baik.py?</summary>
+          <p>Skrip Python ringan ini memeriksa draf Markdown Anda secara objektif: memastikan panjang Paragraf Pengait tidak melebihi 150 karakter, langkah Aksi minimal 3, kapitalisasi EYD pada judul, dan tidak ada kata reward/hukuman/pelabelan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final-cta">
+    <h2>Siap Membagikan Praktik Baik yang Menginspirasi?</h2>
+    <p>Dapatkan satu file ZIP lengkap berisi SKILL.md, 3 modul referensi mendalam, dan skrip QA otomatis.</p>
+    <a href="https://lynk.id/09.arsitek/pkvrz8x5kvv4" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Dapatkan di Lynk.id (Rp 29.000)</a>
+  </div>
+
+  <footer>
+    Praktik Baik Studio &bull; Disiplin Positif &bull; Bebas Pelabelan &bull; Fokus Kebutuhan Murid
+  </footer>
+
+  <div class="mobile-dock">
+    <div class="mobile-dock-info">
+      <strong>Praktik Baik Studio</strong>
+      <span>Promo Rilis Rp 29.000 (dari Rp 99.000)</span>
+    </div>
+    <a href="https://lynk.id/09.arsitek/pkvrz8x5kvv4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dapatkan</a>
+  </div>
+
+  <script>
+    const prompts = {
+      guru: "Buatkan naskah Praktik Baik konsep STAR menggunakan praktik-baik-studio. Saya guru kelas/mapel. Tantangan: murid pasif saat diskusi kelompok dan enggan bertanya. Aksi: saya memakai kartu pertanyaan anonim, tukar silang antar kelompok, dan refleksi bersama. Hasil: partisipasi meningkat dan murid lebih berani berpendapat.",
+      smk: "Buatkan naskah Praktik Baik konsep STAR menggunakan praktik-baik-studio. Saya guru SMK DPIB. Tantangan: siswa sering tertukar antara gambar DED dan Shop Drawing saat praktik bengkel. Aksi: saya ajak siswa membandingkan studi kasus proyek nyata, diskusi kelompok, dan peer-review gambar kerja. Hasil: ketelitian meningkat dan siswa mandiri mengecek revisi.",
+      ks: "Buatkan naskah Praktik Baik konsep STAR untuk peran Kepala Sekolah menggunakan praktik-baik-studio. Tantangan: guru masih ragu berbagi praktik mengajar di komunitas belajar sekolah. Aksi: saya mulai sesi coaching ringan 15 menit, jadwal berbagi bergilir di kombel, dan umpan balik apresiatif. Hasil: budaya belajar antar guru mulai tumbuh rutin.",
+      audit: "Audit draf naskah Praktik Baik saya ini memakai praktik-baik-studio. Cek kesesuaian 20 rambu-rambu PMM, pastikan Paragraf Pengait maks 150 karakter, perbaiki bagian yang masih ada reward/hukuman menjadi disiplin positif, dan siapkan checklist unggah Bukti Karya."
+    };
+
+    function setRole(role, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('promptBox').innerText = prompts[role];
+    }
+
+    function copyCurrentPrompt() {
+      const text = document.getElementById('promptBox').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.innerText = 'Tersalin!';
+        setTimeout(() => { btn.innerText = 'Salin Prompt Ini'; }, 1800);
+      });
+    }
+
+    function checkHook() {
+      const val = document.getElementById('hookInput').value.replace(/\s+/g, ' ').trim();
+      const len = val.length;
+      const countEl = document.getElementById('hookCount');
+      const flagEl = document.getElementById('hookFlag');
+      if (len === 0) {
+        countEl.textContent = '0 / 150 karakter';
+        countEl.style.color = 'var(--ink-secondary)';
+      } else if (len <= 150) {
+        countEl.textContent = len + ' / 150 karakter (Lolos)';
+        countEl.style.color = 'var(--green)';
+      } else {
+        countEl.textContent = len + ' / 150 karakter (Melebihi batas!)';
+        countEl.style.color = 'var(--red)';
+      }
+      const risky = /(hadiah|iming-iming|hukuman|sanksi|denda|anak nakal|siswa malas|bodoh)/i.exec(val);
+      if (risky) {
+        flagEl.textContent = 'Peringatan: hindari kata "' + risky[0] + '"';
+        flagEl.style.color = 'var(--red)';
+      } else {
+        flagEl.textContent = 'Disiplin Positif: Aman';
+        flagEl.style.color = 'var(--green)';
+      }
+    }
+    checkHook();
+  </script>
+</body>
+</html>
